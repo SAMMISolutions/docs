@@ -6,6 +6,109 @@ menu: About
 num: 1
 type: fullpage
 ---
+#### SAMMI 2026.7.0
+
+====================================
+   SAMMI 2026.7.0 (December 2026)
+====================================
+
+
+[SAMMI Core]
+-------------------------------------
+
+New Features:
+
+- Added a "Twitch Ext" category to the side menu with a link to install the extension and a link to its documentation
+- Added "Hide Disabled Decks" to the SAMMI Settings under UI and Beauty (off by default)
+  - Disabled decks disappear from the deck overview, inside folders as well
+  - The companion option "Show Hidden Decks in Search" (on by default) keeps hidden decks findable through the deck search, so you can still reach one without turning the option off. The deck search is a SAMMI Pro feature, so without Pro the only way back to a hidden deck is unticking "Hide Disabled Decks"
+
+
+New Commands:
+
+- "INI: Save Boolean" - Saves a boolean to a key in an INI file, stored as 0.000000/1.000000 so it stays compatible with "INI: Load Number"
+- "INI: Load Boolean" - Loads a key from an INI file and saves it as a boolean variable, 0.000000 becomes false and 1.000000 becomes true
+- "Array Reverse" - Flips the order of an array
+- "Array Unique" - Removes duplicate entries from an array, optionally ignoring upper and lower case
+- "Array Slice" - Copies a range out of an array into another array. Negative positions count from the end, so -1 is the last entry
+- "Array Math" - Sum, Mean, Max or Min over all numbers in an array
+
+
+New Triggers:
+
+- "Twitch Extension - Power Unlock" - Runs when the Twitch Extension backend reports an unlocked Power. Filtered by a Minimum/Maximum Power range like the Bits trigger
+
+
+Improvements:
+
+- The "Twitch Extension" trigger is now "Twitch Extension - Redemption" and works exactly as before. Existing buttons keep running, only the name in the trigger list changed
+- The Trigger Pull Data list for "Twitch Extension - Redemption" now offers "Event Id" and no longer offers "User Name", which the extension never sent
+- All YouTube triggers now have a "Raw Data" pull value containing the complete unfiltered payload YouTube sent for that event, so you can read fields SAMMI does not map yet
+- "Pull Wildcard" has a new "Save As Number" checkbox that converts the pulled wildcard into a number, using the same conversion as "String to Number" - text without any leading digits becomes 0
+- "Array Find Value" has a new "Case Insensitive" checkbox, so text entries are found regardless of upper or lower case
+- New "YouTube Super Chat" and "YouTube Super Sticker" triggers now default to a Maximum of 500000000 instead of 1000000 - the amount is in micros, so the old default ignored every Super Chat above a single dollar. Existing triggers keep their own range
+- Removing a Twitch account now asks before it happens and offers "Relink Account Instead" as an answer
+
+
+UI Changes:
+
+- "Only buttons with stored variables" in the Variable Viewer is now enabled by default, so the list no longer starts out full of buttons without any variables - uncheck it to see every button
+- The Variable Viewer now remembers that checkbox across restarts, just like the sorting option
+- The "Case Sensitive" and "Allow Wildcard" checkboxes in a trigger box now move aside for long trigger names instead of being drawn on top of them
+
+
+Bug Fixes:
+
+- Fixed SAMMI crashing whenever a viewer sent a YouTube Jewels gift - the gift data is read from the correct place in the payload now
+- "YouTube Jewels" now fills "Gift Duration Seconds" correctly and has three new pull values: "Gift Duration" (the raw value, for example "3s"), "Display Message" and "Gift Details" (an object with the complete unmodified gift data from YouTube)
+- An unexpected YouTube payload can no longer crash SAMMI - every YouTube trigger now falls back to empty values for missing fields instead, and "Raw Data" still shows what was actually received
+- "YouTube Super Chat" and "YouTube Super Sticker" delivered their amount as text, so the trigger's Min/Max range compared it as text and could drop a matching event. The amount is a number now, which also makes it usable for maths
+- The "Twitch Extension - Redemption" trigger added a "From Channel Id" value that a real redemption never has - neither Twitch Extension trigger invents a channel for it now
+- Fixed long alerts running off the side of the window and over whatever sat behind it. Alerts now wrap onto as many lines as they need, while the alert log keeps one line per entry
+- Fixed a bug where if the Twitch token that no longer matches SAMMI's Client ID, it produced the same EventSub error around forty times over, once per event type. Repeats only go to the log now, and the single alert you get names the account and what to do about it
+
+
+[SAMMI Bridge]
+-------------------------------------
+
+Improvements:
+
+- The "Jewels" test trigger now sends the same values as a real YouTube gift, including the new "Gift Details", "Gift Duration", "Display Message" and "Raw Data" pull values
+- All YouTube test triggers whose live payload we could capture now send a "Raw Data" value rebuilt in YouTube's own format: Chat Message, Member, Member Renewal, Super Chat, Super Sticker, Jewels, Membership Gift Sent and Membership Gift Received
+- The "Member" test trigger was missing "Message" and "Months", and "Member Renewal" never sent the month count the trigger's Min/Max range is compared against - both match the live trigger now
+- The "Super Sticker" test trigger was missing "Tier" and showed the raw micros amount as its display string instead of a formatted price
+- The "Twitch Extension - Redemption" test trigger now sends exactly the same values as a real redemption, including the new "Event ID" - a button you build against the test keeps working once viewers press it for real. "User Name" is gone, because the extension never sent it
+- New "Twitch Extension - Power Unlock" test trigger. Pick one of the extension's nine Power packages and it sends exactly what that purchase sends live, down to the bonus Power
+- The Bridge now announces its version to the extension backend when it connects. The backend only sends Power Unlock events to a Bridge that can route them, so an older Bridge no longer fires them on the Redemption trigger
+- The Bridge now reads a "Kind" field from the extension backend to decide between the Redemption and the Power Unlock trigger. Without that field everything stays a redemption, so older backends are unaffected
+- The "Twitch Extension WebSocket" box in the Bridge's Settings tab now names the Twitch account it is connected as, so a Bridge sitting on the wrong default channel no longer looks like a dead connection
+
+
+Bug Fixes:
+
+- The "Twitch Extension - Redemption" trigger never delivered "Event ID" for real redemptions, so a redemption could not be matched against its entry in the extension's redemption log
+- Updated the Bridge's icon font to Font Awesome 6.7.2. The old version declared the wrong size for 371 of its icons, which flooded the browser console with "Glyph bbox was incorrect" warnings
+
+
+
+[Special Thanks]
+-------------------------------------
+
+Legendary Supporter:
+
+- Zen Sherpa
+- Anonymous Supporter
+
+Prime Supporter:
+
+- LosPigeon
+- Youji
+- healtheundying_pbp
+- krackatoa
+- peacedubz
+- pepewuhu
+- pumpkinpetty
+
 #### SAMMI 2026.6.0
 
 ====================================
